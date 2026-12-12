@@ -13,6 +13,7 @@
         #appLogoImg { max-height: 80px; display: none; margin: 0 auto 10px; border-radius: 8px; max-width: 100%; }
         .btn-del-circle { background: var(--red); color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; position: absolute; display: none; z-index: 50; font-weight: bold; line-height: 24px; text-align: center; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
         #delAppMain { top: 0; right: 0; }
+        .notion-badge { display: none; background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 6px; }
         .logo-section { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
         .upload-box { border: 2px dashed #ccc; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer; position: relative; min-height: 80px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
         .upload-box label { font-size: 10px; font-weight: bold; color: var(--fucxia); cursor: pointer; }
@@ -22,15 +23,25 @@
         label.field-title { display: block; font-weight: bold; font-size: 12px; margin-bottom: 5px; color: #555; }
         input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
         textarea#destino { resize: vertical; min-height: 80px; text-transform: uppercase; }
-        .btn-main { background: var(--fucxia); color: white; border: none; padding: 18px; border-radius: 10px; width: 100%; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+        .main-actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 5px; }
+        .btn-main { background: var(--fucxia); color: white; border: none; padding: 18px; border-radius: 10px; width: 100%; font-size: 18px; font-weight: bold; cursor: pointer; }
+        .btn-main:hover { opacity: 0.94; }
+        .btn-clear { background: #eee; color: #555; border: none; padding: 0 18px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .btn-clear:hover { background: #e2e2e2; }
         .btn-shalom { background: var(--red); color: white; border: none; padding: 12px; border-radius: 6px; width: 100%; margin-top: 8px; cursor: pointer; font-weight: bold; font-size: 14px; }
-        .history-section { width: 95%; max-width: 1100px; background: white; padding: 15px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; }
+        .history-section { width: 95%; max-width: 1100px; background: white; padding: 15px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; box-sizing: border-box; }
+        .history-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .history-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .history-search { padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; width: 220px; }
+        .btn-tool { background: #f1f3f5; color: #444; border: 1px solid #ddd; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .btn-tool:hover { background: #e9ecef; }
         .table-container { overflow-x: auto; width: 100%; }
         .history-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px; }
         .history-table th { background: #f8f9fa; padding: 12px; text-align: left; border-bottom: 2px solid #eee; color: #666; text-transform: uppercase; }
         .history-table td { padding: 12px; border-bottom: 1px solid #f1f1f1; vertical-align: middle; }
         .suggestion-box { position: absolute; background: white; border: 1px solid #ddd; width: 100%; z-index: 100; border-radius: 0 0 8px 8px; max-height: 200px; overflow-y: auto; display: none; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
         .suggestion-item { padding: 12px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 14px; }
+        .suggestion-item:hover { background: #fff0f6; }
         .action-btns { display: flex; gap: 8px; }
         .btn-load { background: var(--fucxia); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 10px; }
         .btn-delete-reg { background: #eee; color: #666; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 10px; }
@@ -41,33 +52,34 @@
 
 <div class="container">
     <div class="app-logo-container">
-        <button class="btn-del-circle" id="delAppMain" onclick="deleteImg('app')">✕</button>
-        <img id="appLogoImg">
+        <button type="button" class="btn-del-circle" id="delAppMain" onclick="deleteImg('app')">✕</button>
+        <img id="appLogoImg" alt="Logo App">
         <div id="appUploadBox" class="upload-box">
             <label for="inApp">📁 SUBIR LOGO APP</label>
             <input type="file" id="inApp" accept="image/*" class="hidden">
         </div>
         <h2 style="margin: 5px 0; color: var(--fucxia); font-size: 22px;">Fucxia Shipping Tags Generator</h2>
+        <div id="notionStatus" class="notion-badge">✓ Datos cargados desde Notion</div>
     </div>
 
     <div class="logo-section">
         <div class="upload-box">
-            <button class="btn-del-circle" id="delTagBtn" style="top:-8px; right:-8px;" onclick="deleteImg('tag')">✕</button>
+            <button type="button" class="btn-del-circle" id="delTagBtn" style="top:-8px; right:-8px;" onclick="deleteImg('tag')">✕</button>
             <label for="inTag">📁 LOGO ETIQUETA</label>
             <input type="file" id="inTag" accept="image/*" class="hidden">
-            <img id="prevTag" class="small-preview">
+            <img id="prevTag" class="small-preview" alt="Logo Etiqueta">
         </div>
         <div class="upload-box">
-            <button class="btn-del-circle" id="delWmkBtn" style="top:-8px; right:-8px;" onclick="deleteImg('wmk')">✕</button>
+            <button type="button" class="btn-del-circle" id="delWmkBtn" style="top:-8px; right:-8px;" onclick="deleteImg('wmk')">✕</button>
             <label for="inWmk">📁 MARCA AGUA</label>
             <input type="file" id="inWmk" accept="image/*" class="hidden">
-            <img id="prevWmk" class="small-preview">
+            <img id="prevWmk" class="small-preview" alt="Marca de Agua">
         </div>
     </div>
 
     <div class="dimensions">
-        <div><label class="field-title">Altura (cm)</label><input type="number" id="hCm" value="10" step="0.1"></div>
-        <div><label class="field-title">Largo (cm)</label><input type="number" id="wCm" value="15" step="0.1"></div>
+        <div><label class="field-title">Altura (cm)</label><input type="number" id="hCm" value="10" step="0.1" min="2"></div>
+        <div><label class="field-title">Largo (cm)</label><input type="number" id="wCm" value="15" step="0.1" min="2"></div>
     </div>
 
     <div class="input-group">
@@ -86,12 +98,12 @@
     </div>
     
     <div class="dimensions" style="padding:0; background:none;">
-        <div class="input-group">
+        <div class="input-group" style="margin-bottom:0;">
             <label class="field-title">DNI</label>
             <input type="text" id="dni" placeholder="12345678" autocomplete="off" oninput="searchByField('dni', 'dni', 'suggestionsDni')">
             <div id="suggestionsDni" class="suggestion-box"></div>
         </div>
-        <div class="input-group">
+        <div class="input-group" style="margin-bottom:0;">
             <label class="field-title">Teléfono</label>
             <input type="text" id="cel" placeholder="999 999 999">
         </div>
@@ -103,7 +115,7 @@
             <option value="SHALOM">Shalom</option>
             <option value="OTROS">Otros</option>
         </select>
-        <div id="shalomActionBox"><button class="btn-shalom" onclick="window.open('https://agencias.shalom.pe/', '_blank')">🔍 BUSCAR AGENCIA SHALOM</button></div>
+        <div id="shalomActionBox"><button type="button" class="btn-shalom" onclick="window.open('https://agencias.shalom.pe/', '_blank')">🔍 BUSCAR AGENCIA SHALOM</button></div>
         <div id="boxOthers" class="hidden" style="background: #f0f7ff; padding: 10px; border-radius: 8px; margin-top: 10px;">
             <label class="field-title">Agencia:</label><input type="text" id="manualCourier" placeholder="Nombre de la agencia" oninput="this.value = this.value.toUpperCase()">
         </div>
@@ -114,11 +126,22 @@
         <textarea id="destino" placeholder="Dirección de Oficina / Agencia" oninput="this.value = this.value.toUpperCase()"></textarea>
     </div>
 
-    <button class="btn-main" onclick="processTag()">GENERAR ETIQUETA</button>
+    <div class="main-actions">
+        <button type="button" class="btn-main" onclick="processTag()">GENERAR ETIQUETA</button>
+        <button type="button" class="btn-clear" onclick="clearForm()">LIMPIAR</button>
+    </div>
 </div>
 
 <div class="history-section">
-    <h3 style="margin: 0 0 15px 0; font-size: 18px; color: var(--fucxia);">📁 Directorio e historial</h3>
+    <div class="history-header">
+        <h3 style="margin: 0; font-size: 18px; color: var(--fucxia);">📁 Directorio e historial</h3>
+        <div class="history-tools">
+            <input type="text" id="historySearch" class="history-search" placeholder="Buscar cliente, DNI o destino..." oninput="renderHistory()">
+            <button type="button" class="btn-tool" onclick="exportBackup()">⬇ Respaldar</button>
+            <button type="button" class="btn-tool" onclick="document.getElementById('importFile').click()">⬆ Restaurar</button>
+            <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)">
+        </div>
+    </div>
     <div class="table-container">
         <table class="history-table">
             <thead>
@@ -138,53 +161,188 @@
 </div>
 
 <script>
-    let imgs = { app: localStorage.getItem('app')||"", tag: localStorage.getItem('tag')||"", wmk: localStorage.getItem('wmk')||"" };
+    let imgs = {
+        app: localStorage.getItem('app') || "",
+        tag: localStorage.getItem('tag') || "",
+        wmk: localStorage.getItem('wmk') || ""
+    };
+    let rotatedCache = { tag: null, wmk: null };
     let directory = JSON.parse(localStorage.getItem('directory') || "[]");
     let wmkRatio = 0.56;
 
-    window.onload = () => { updateUI(); renderHistory(); calculateWmkRatio(); toggleCourier(); checkURLParams(); };
+    window.onload = () => {
+        updateUI();
+        renderHistory();
+        prepareImageAssets();
+        toggleCourier();
+        checkURLParams();
+    };
 
-    function checkURLParams() {
-        const params = new URLSearchParams(window.location.search);
-        if (params.has('nombre')) {
-            document.getElementById('cliente').value = decodeURIComponent(params.get('nombre')).toUpperCase();
-            document.getElementById('dni').value = params.get('dni') || "";
-            document.getElementById('cel').value = decodeURIComponent(params.get('cel') || "");
-            document.getElementById('destino').value = decodeURIComponent(params.get('destino') || "").toUpperCase();
-            document.getElementById('hCm').value = params.get('h') || "10";
-            document.getElementById('wCm').value = params.get('w') || "15";
-            if (params.has('courier')) {
-                const cVal = decodeURIComponent(params.get('courier')).toUpperCase();
-                const sel = document.getElementById('courier');
-                if (cVal === 'SHALOM') { sel.value = 'SHALOM'; } 
-                else { sel.value = 'OTROS'; document.getElementById('manualCourier').value = cVal; }
-                toggleCourier();
-            }
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.input-group')) {
+            document.querySelectorAll('.suggestion-box').forEach(b => b.style.display = 'none');
         }
+    });
+
+    // Normalizes text and strips invisible directional/zero-width Unicode characters (e.g., iOS/WhatsApp U+202A..U+202C)
+    // and any non-WinAnsi characters (> 0xFF) that cause jsPDF's standard Helvetica font to render UTF-16BE spaces/commas.
+    function sanitizeForPDF(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+            .normalize("NFC")
+            // Strip zero-width & bidirectional embedding/isolate marks (U+200B..U+200F, U+202A..U+202E, U+2060..U+2069, U+FEFF, U+00AD)
+            .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF\u00AD]/g, "")
+            // Map smart quotes, dashes, bullets, and ordinals to WinAnsi-safe characters
+            .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+            .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+            .replace(/[\u2010-\u2015\u2212]/g, "-")
+            .replace(/\u2026/g, "...")
+            .replace(/[\u2022\u2023\u25E6\u2043]/g, "-")
+            .replace(/[\u00BA\u02DA]/g, "\u00B0")
+            // Collapse all standard & Unicode whitespace (NBSP, thin/figure/narrow spaces) into single ASCII space
+            .replace(/[\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\s]+/g, " ")
+            // Drop any remaining character outside printable WinAnsi (0x20..0xFF) so jsPDF never switches to UTF-16BE
+            .replace(/[^\x20-\xFF]/g, "")
+            .trim();
     }
 
-    function calculateWmkRatio() { if(imgs.wmk) { let img = new Image(); img.src = imgs.wmk; img.onload = function() { wmkRatio = this.height / this.width; } } }
+    function safeParam(params, key) {
+        const val = params.get(key);
+        if (val === null) return "";
+        return sanitizeForPDF(val);
+    }
+
+    function checkURLParams() {
+        let rawQuery = window.location.search;
+        if (window.location.hash && window.location.hash.includes('=')) {
+            const hashPart = window.location.hash.replace(/^#/, '');
+            rawQuery = rawQuery ? `${rawQuery}%23${hashPart}` : `?${hashPart}`;
+        }
+        if (!rawQuery) return;
+
+        const params = new URLSearchParams(rawQuery);
+        const hasAnyParam = ['nombre', 'dni', 'cel', 'destino', 'courier', 'h', 'w', 'remitente'].some(k => params.has(k));
+        if (!hasAnyParam) return;
+
+        const nombre = safeParam(params, 'nombre').toUpperCase();
+        const dni = safeParam(params, 'dni');
+        const cel = safeParam(params, 'cel');
+        const destino = safeParam(params, 'destino').toUpperCase();
+        const hVal = parseFloat(safeParam(params, 'h').replace(',', '.'));
+        const wVal = parseFloat(safeParam(params, 'w').replace(',', '.'));
+
+        if (nombre) document.getElementById('cliente').value = nombre;
+        if (dni) document.getElementById('dni').value = dni;
+        if (cel) document.getElementById('cel').value = cel;
+        if (destino) document.getElementById('destino').value = destino;
+        document.getElementById('hCm').value = (!isNaN(hVal) && hVal > 0) ? hVal : "10";
+        document.getElementById('wCm').value = (!isNaN(wVal) && wVal > 0) ? wVal : "15";
+
+        if (params.has('courier')) {
+            const cVal = safeParam(params, 'courier').toUpperCase();
+            const sel = document.getElementById('courier');
+            if (!cVal || cVal.includes('SHALOM')) {
+                sel.value = 'SHALOM';
+                document.getElementById('manualCourier').value = "";
+            } else {
+                sel.value = 'OTROS';
+                document.getElementById('manualCourier').value = cVal;
+            }
+            toggleCourier();
+        }
+
+        if (params.has('remitente')) {
+            const rVal = safeParam(params, 'remitente').toUpperCase();
+            const rSel = document.getElementById('remitente');
+            const match = Array.from(rSel.options).find(opt => opt.value.toUpperCase().includes(rVal));
+            if (match) rSel.value = match.value;
+        }
+
+        document.getElementById('notionStatus').style.display = 'inline-block';
+    }
+
+    function clearForm() {
+        document.getElementById('cliente').value = "";
+        document.getElementById('dni').value = "";
+        document.getElementById('cel').value = "";
+        document.getElementById('destino').value = "";
+        document.getElementById('manualCourier').value = "";
+        document.getElementById('courier').value = "SHALOM";
+        document.getElementById('notionStatus').style.display = "none";
+        toggleCourier();
+    }
+
+    function getImgFormat(dataUrl) {
+        if (!dataUrl) return 'PNG';
+        if (dataUrl.startsWith('data:image/jpeg') || dataUrl.startsWith('data:image/jpg')) return 'JPEG';
+        if (dataUrl.startsWith('data:image/webp')) return 'WEBP';
+        return 'PNG';
+    }
+
+    function rotateDataURL90CW(dataUrl) {
+        return new Promise((resolve) => {
+            if (!dataUrl) return resolve(null);
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.height;
+                canvas.height = img.width;
+                const ctx = canvas.getContext('2d');
+                ctx.translate(canvas.width / 2, canvas.height / 2);
+                ctx.rotate(Math.PI / 2);
+                ctx.drawImage(img, -img.width / 2, -img.height / 2);
+                resolve(canvas.toDataURL('image/png'));
+            };
+            img.onerror = () => resolve(null);
+            img.src = dataUrl;
+        });
+    }
+
+    async function prepareImageAssets() {
+        if (imgs.wmk) {
+            const img = new Image();
+            img.onload = function() { wmkRatio = this.height / this.width; };
+            img.src = imgs.wmk;
+            rotatedCache.wmk = await rotateDataURL90CW(imgs.wmk);
+        } else {
+            rotatedCache.wmk = null;
+        }
+        rotatedCache.tag = imgs.tag ? await rotateDataURL90CW(imgs.tag) : null;
+    }
 
     function updateUI() {
         const appImg = document.getElementById('appLogoImg');
         const appBox = document.getElementById('appUploadBox');
         const delApp = document.getElementById('delAppMain');
-        if(imgs.app) { appImg.src = imgs.app; appImg.style.display = 'block'; appBox.classList.add('hidden'); delApp.style.display = 'block'; }
+        if (imgs.app) { appImg.src = imgs.app; appImg.style.display = 'block'; appBox.classList.add('hidden'); delApp.style.display = 'block'; }
         else { appImg.style.display = 'none'; appBox.classList.remove('hidden'); delApp.style.display = 'none'; }
+
         ['tag', 'wmk'].forEach(k => {
             const prev = document.getElementById('prev' + k.charAt(0).toUpperCase() + k.slice(1));
             const btn = document.getElementById('del' + k.charAt(0).toUpperCase() + k.slice(1) + 'Btn');
-            if(imgs[k]) { prev.src = imgs[k]; prev.style.display = 'block'; btn.style.display = 'block'; }
+            if (imgs[k]) { prev.src = imgs[k]; prev.style.display = 'block'; btn.style.display = 'block'; }
             else { prev.style.display = 'none'; btn.style.display = 'none'; }
         });
     }
 
-    function deleteImg(k) { imgs[k] = ""; localStorage.removeItem(k); updateUI(); }
+    function deleteImg(k) {
+        imgs[k] = "";
+        if (rotatedCache[k]) rotatedCache[k] = null;
+        localStorage.removeItem(k);
+        updateUI();
+    }
 
-    ['inApp','inTag','inWmk'].forEach(id => {
+    ['inApp', 'inTag', 'inWmk'].forEach(id => {
         document.getElementById(id).onchange = (e) => {
-            const reader = new FileReader(); const k = id.replace('in','').toLowerCase();
-            reader.onload = () => { imgs[k] = reader.result; localStorage.setItem(k, reader.result); updateUI(); if(k==='wmk') calculateWmkRatio(); };
+            if (!e.target.files || !e.target.files[0]) return;
+            const reader = new FileReader();
+            const k = id.replace('in', '').toLowerCase();
+            reader.onload = async () => {
+                imgs[k] = reader.result;
+                localStorage.setItem(k, reader.result);
+                updateUI();
+                await prepareImageAssets();
+            };
             reader.readAsDataURL(e.target.files[0]);
         };
     });
@@ -196,175 +354,442 @@
     }
 
     function searchByField(dataKey, inputId, suggestionBoxId) {
-        const val = document.getElementById(inputId).value.toUpperCase();
+        const val = sanitizeForPDF(document.getElementById(inputId).value).toUpperCase();
         const box = document.getElementById(suggestionBoxId);
         box.innerHTML = "";
-        if(val.length < 2) { box.style.display = 'none'; return; }
-        const matches = directory.filter(c => c[dataKey].toString().toUpperCase().includes(val));
-        if(matches.length > 0) {
+        if (val.length < 2) { box.style.display = 'none'; return; }
+        const matches = directory.filter(c => sanitizeForPDF(c[dataKey]).toUpperCase().includes(val));
+        if (matches.length > 0) {
             box.style.display = 'block';
             matches.forEach(m => {
                 const div = document.createElement('div');
                 div.className = 'suggestion-item';
-                div.innerHTML = `<strong>${m.nombre}</strong><br><small>DNI: ${m.dni}</small>`;
+                div.innerHTML = `<strong>${escapeHTML(m.nombre)}</strong><br><small>DNI: ${escapeHTML(m.dni || '—')} | Tel: ${escapeHTML(m.cel || '—')}</small>`;
                 div.onclick = () => fillData(m);
                 box.appendChild(div);
             });
-        } else { box.style.display = 'none'; }
+        } else {
+            box.style.display = 'none';
+        }
     }
 
     function fillData(m) {
-        document.getElementById('cliente').value = m.nombre;
-        document.getElementById('dni').value = m.dni;
-        document.getElementById('cel').value = m.cel;
-        document.getElementById('destino').value = m.destino;
+        document.getElementById('cliente').value = sanitizeForPDF(m.nombre).toUpperCase();
+        document.getElementById('dni').value = sanitizeForPDF(m.dni);
+        document.getElementById('cel').value = sanitizeForPDF(m.cel);
+        document.getElementById('destino').value = sanitizeForPDF(m.destino).toUpperCase();
         document.getElementById('hCm').value = m.h || "10";
         document.getElementById('wCm').value = m.w || "15";
-        if(m.courier) {
+        if (m.remitente) {
+            document.getElementById('remitente').value = m.remitente;
+        }
+        if (m.courier) {
             document.getElementById('courier').value = m.courier;
-            if(m.courier === 'OTROS') document.getElementById('manualCourier').value = m.manual || "";
+            document.getElementById('manualCourier').value = (m.courier === 'OTROS') ? sanitizeForPDF(m.manual).toUpperCase() : "";
             toggleCourier();
         }
         document.querySelectorAll('.suggestion-box').forEach(b => b.style.display = 'none');
     }
 
+    function escapeHTML(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
     function renderHistory() {
         const body = document.getElementById('historyBody');
+        const q = sanitizeForPDF(document.getElementById('historySearch').value).toUpperCase();
         body.innerHTML = "";
-        const sorted = [...directory].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+
+        const sorted = directory
+            .map((item, idx) => ({ ...item, _idx: idx }))
+            .filter(item => {
+                if (!q) return true;
+                return sanitizeForPDF(item.nombre).toUpperCase().includes(q) ||
+                       sanitizeForPDF(item.dni).toUpperCase().includes(q) ||
+                       sanitizeForPDF(item.cel).toUpperCase().includes(q) ||
+                       sanitizeForPDF(item.destino).toUpperCase().includes(q);
+            })
+            .sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+
         sorted.forEach((t) => {
             const dObj = new Date(t.fecha);
-            const dS = dObj.toLocaleDateString('es-PE', { day:'2-digit', month:'2-digit', year:'numeric' });
-            const tS = dObj.toLocaleTimeString('es-PE', { hour:'2-digit', minute:'2-digit', hour12: true }).toUpperCase();
-            const eS = t.courier === 'OTROS' ? t.manual : 'SHALOM';
-            body.innerHTML += `<tr>
+            const dS = isNaN(dObj) ? "—" : dObj.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const tS = isNaN(dObj) ? "" : dObj.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+            const eS = t.courier === 'OTROS' ? (t.manual || 'OTROS') : 'SHALOM';
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
                 <td style="color:#666">${dS}<br>${tS}</td>
-                <td><strong>${t.nombre}</strong></td>
-                <td>${t.dni}</td>
-                <td>${t.cel}</td>
-                <td style="color:var(--fucxia); font-weight:bold;">${eS}</td>
-                <td style="white-space: pre-wrap;">${t.destino}</td>
+                <td><strong>${escapeHTML(sanitizeForPDF(t.nombre))}</strong></td>
+                <td>${escapeHTML(sanitizeForPDF(t.dni))}</td>
+                <td>${escapeHTML(sanitizeForPDF(t.cel))}</td>
+                <td style="color:var(--fucxia); font-weight:bold;">${escapeHTML(sanitizeForPDF(eS))}</td>
+                <td style="white-space: pre-wrap;">${escapeHTML(sanitizeForPDF(t.destino))}</td>
                 <td><div class="action-btns">
-                    <button class="btn-load" onclick='fillData(${JSON.stringify(t)})'>CARGAR</button>
-                    <button class="btn-delete-reg" onclick='deleteRecord("${t.dni}", "${t.nombre}")'>ELIMINAR</button>
+                    <button type="button" class="btn-load">CARGAR</button>
+                    <button type="button" class="btn-delete-reg">ELIMINAR</button>
                 </div></td>
-            </tr>`;
+            `;
+            tr.querySelector('.btn-load').onclick = () => fillData(t);
+            tr.querySelector('.btn-delete-reg').onclick = () => deleteRecord(t._idx);
+            body.appendChild(tr);
         });
     }
 
-    function deleteRecord(dni, nombre) {
-        if(confirm(`¿Eliminar registro de ${nombre}?`)) {
-            directory = directory.filter(c => (c.dni !== dni || dni === "") && (c.nombre !== nombre || dni !== ""));
+    function deleteRecord(index) {
+        const record = directory[index];
+        if (!record) return;
+        if (confirm(`¿Eliminar registro de ${record.nombre}?`)) {
+            directory.splice(index, 1);
             localStorage.setItem('directory', JSON.stringify(directory));
             renderHistory();
         }
     }
 
-    async function processTag() {
+    function exportBackup() {
+        const payload = { directory, imgs };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Fucxia_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+    }
+
+    function importBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (Array.isArray(parsed.directory)) {
+                    directory = parsed.directory;
+                    localStorage.setItem('directory', JSON.stringify(directory));
+                }
+                if (parsed.imgs) {
+                    ['app', 'tag', 'wmk'].forEach(k => {
+                        if (parsed.imgs[k]) {
+                            imgs[k] = parsed.imgs[k];
+                            localStorage.setItem(k, parsed.imgs[k]);
+                        }
+                    });
+                    updateUI();
+                    await prepareImageAssets();
+                }
+                renderHistory();
+                alert("Respaldo restaurado correctamente.");
+            } catch (err) {
+                alert("El archivo de respaldo no es válido.");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function processTag() {
         const data = {
-            nombre: document.getElementById('cliente').value.toUpperCase(),
-            dni: document.getElementById('dni').value,
-            cel: document.getElementById('cel').value,
-            destino: document.getElementById('destino').value.toUpperCase(),
-            h: document.getElementById('hCm').value,
-            w: document.getElementById('wCm').value,
+            remitente: sanitizeForPDF(document.getElementById('remitente').value).toUpperCase(),
+            nombre: sanitizeForPDF(document.getElementById('cliente').value).toUpperCase(),
+            dni: sanitizeForPDF(document.getElementById('dni').value),
+            cel: sanitizeForPDF(document.getElementById('cel').value),
+            destino: sanitizeForPDF(document.getElementById('destino').value).toUpperCase(),
+            h: document.getElementById('hCm').value || "10",
+            w: document.getElementById('wCm').value || "15",
             courier: document.getElementById('courier').value,
-            manual: (document.getElementById('courier').value === 'OTROS') ? document.getElementById('manualCourier').value.toUpperCase() : "SHALOM",
+            manual: (document.getElementById('courier').value === 'OTROS')
+                ? sanitizeForPDF(document.getElementById('manualCourier').value).toUpperCase()
+                : "SHALOM",
             fecha: new Date().toISOString()
         };
-        if(!data.nombre || !data.destino) return alert("Faltan datos.");
-        const exIdx = directory.findIndex(c => (c.dni === data.dni && data.dni !== "") || (c.nombre === data.nombre && data.dni === ""));
-        if(exIdx !== -1) { directory[exIdx] = data; } else { directory.push(data); }
+
+        // Write cleaned values back into the form inputs so on-screen text matches the PDF
+        document.getElementById('cliente').value = data.nombre;
+        document.getElementById('dni').value = data.dni;
+        document.getElementById('cel').value = data.cel;
+        document.getElementById('destino').value = data.destino;
+
+        if (!data.nombre || !data.destino) return alert("Faltan datos obligatorios (Nombre o Destino).");
+
+        const exIdx = directory.findIndex(c =>
+            (c.dni === data.dni && data.dni !== "") ||
+            (c.nombre === data.nombre && data.dni === "")
+        );
+        if (exIdx !== -1) directory[exIdx] = data;
+        else directory.push(data);
+
         localStorage.setItem('directory', JSON.stringify(directory));
         renderHistory();
         generatePDF(data);
     }
 
-    function generatePDF(data) {
-        const { jsPDF } = window.jspdf;
-        const hm = parseFloat(data.h) * 10, wm = parseFloat(data.w) * 10;
-        let orient = (wm > 210) ? 'l' : 'p';
-        const doc = new jsPDF(orient, 'mm', 'a4');
-        const pW = (orient === 'p') ? 210 : 297;
-        const xPos = (pW - wm) / 2;
+    // Evaluates all 8 geometric 2-tag packings on A4 (Portrait & Landscape, Upright, Rotated 90°, and Hybrid L-pack)
+    function solveTwoTagLayout(wm, hm) {
+        const presets = [
+            { m: 2, g: 3 },
+            { m: 1, g: 2 },
+            { m: 0.5, g: 1 }
+        ];
 
-        drawTag(doc, xPos, 10, wm, hm, data);
-        doc.addPage();
-        drawTag(doc, xPos, 10, wm, hm, data);
-        doc.save(`Fucxia_${data.nombre}.pdf`);
+        for (const { m, g } of presets) {
+            const availP_W = 210 - 2 * m, availP_H = 297 - 2 * m;
+            const availL_W = 297 - 2 * m, availL_H = 210 - 2 * m;
+
+            // 1. Portrait: both upright stacked vertically
+            if (wm <= availP_W && (2 * hm + g) <= availP_H) {
+                const x = (210 - wm) / 2;
+                const y = (297 - (2 * hm + g)) / 2;
+                return {
+                    orient: 'p', singlePage: true,
+                    tags: [{ x, y, rot: false }, { x, y: y + hm + g, rot: false }],
+                    cutLine: [x, y + hm + g / 2, x + wm, y + hm + g / 2]
+                };
+            }
+            // 2. Landscape: both upright stacked vertically
+            if (wm <= availL_W && (2 * hm + g) <= availL_H) {
+                const x = (297 - wm) / 2;
+                const y = (210 - (2 * hm + g)) / 2;
+                return {
+                    orient: 'l', singlePage: true,
+                    tags: [{ x, y, rot: false }, { x, y: y + hm + g, rot: false }],
+                    cutLine: [x, y + hm + g / 2, x + wm, y + hm + g / 2]
+                };
+            }
+            // 3. Landscape: both upright side-by-side
+            if ((2 * wm + g) <= availL_W && hm <= availL_H) {
+                const x = (297 - (2 * wm + g)) / 2;
+                const y = (210 - hm) / 2;
+                return {
+                    orient: 'l', singlePage: true,
+                    tags: [{ x, y, rot: false }, { x: x + wm + g, y, rot: false }],
+                    cutLine: [x + wm + g / 2, y, x + wm + g / 2, y + hm]
+                };
+            }
+            // 4. Portrait: both upright side-by-side
+            if ((2 * wm + g) <= availP_W && hm <= availP_H) {
+                const x = (210 - (2 * wm + g)) / 2;
+                const y = (297 - hm) / 2;
+                return {
+                    orient: 'p', singlePage: true,
+                    tags: [{ x, y, rot: false }, { x: x + wm + g, y, rot: false }],
+                    cutLine: [x + wm + g / 2, y, x + wm + g / 2, y + hm]
+                };
+            }
+            // 5. Portrait: both rotated 90° (each occupies hm x wm) side-by-side
+            if ((2 * hm + g) <= availP_W && wm <= availP_H) {
+                const x = (210 - (2 * hm + g)) / 2;
+                const y = (297 - wm) / 2;
+                return {
+                    orient: 'p', singlePage: true,
+                    tags: [{ x, y, rot: true }, { x: x + hm + g, y, rot: true }],
+                    cutLine: [x + hm + g / 2, y, x + hm + g / 2, y + wm]
+                };
+            }
+            // 6. Landscape: both rotated 90° (each occupies hm x wm) side-by-side
+            if ((2 * hm + g) <= availL_W && wm <= availL_H) {
+                const x = (297 - (2 * hm + g)) / 2;
+                const y = (210 - wm) / 2;
+                return {
+                    orient: 'l', singlePage: true,
+                    tags: [{ x, y, rot: true }, { x: x + hm + g, y, rot: true }],
+                    cutLine: [x + hm + g / 2, y, x + hm + g / 2, y + wm]
+                };
+            }
+            // 7. Portrait Hybrid L-Pack: 1 upright (wm x hm) + 1 rotated 90° (hm x wm) stacked
+            if (Math.max(wm, hm) <= availP_W && (hm + wm + g) <= availP_H) {
+                const totalH = hm + wm + g;
+                const startY = (297 - totalH) / 2;
+                const x1 = (210 - wm) / 2;
+                const x2 = (210 - hm) / 2;
+                return {
+                    orient: 'p', singlePage: true,
+                    tags: [{ x: x1, y: startY, rot: false }, { x: x2, y: startY + hm + g, rot: true }],
+                    cutLine: [Math.min(x1, x2), startY + hm + g / 2, Math.max(x1 + wm, x2 + hm), startY + hm + g / 2]
+                };
+            }
+            // 8. Landscape Hybrid L-Pack: 1 upright (wm x hm) + 1 rotated 90° (hm x wm) side-by-side
+            if ((wm + hm + g) <= availL_W && Math.max(hm, wm) <= availL_H) {
+                const totalW = wm + hm + g;
+                const startX = (297 - totalW) / 2;
+                const y1 = (210 - hm) / 2;
+                const y2 = (210 - wm) / 2;
+                return {
+                    orient: 'l', singlePage: true,
+                    tags: [{ x: startX, y: y1, rot: false }, { x: startX + wm + g, y: y2, rot: true }],
+                    cutLine: [startX + wm + g / 2, Math.min(y1, y2), startX + wm + g / 2, Math.max(y1 + hm, y2 + wm)]
+                };
+            }
+        }
+
+        const orient = (wm > hm) ? 'l' : 'p';
+        const pdfW = (orient === 'p') ? 210 : 297;
+        const pdfH = (orient === 'p') ? 297 : 210;
+        const x = Math.max(1, (pdfW - wm) / 2);
+        const y = Math.max(1, (pdfH - hm) / 2);
+        return {
+            orient, singlePage: false,
+            tags: [{ x, y, rot: false }, { x, y, rot: false }],
+            cutLine: null
+        };
     }
 
-    function drawTag(doc, x, y, w, h, data) {
-        doc.setLineWidth(0.26); doc.setDrawColor(0); doc.rect(x, y, w, h);
-        const margin = 5; const usableW = w - (margin * 2); 
-        const logoSize = Math.min(h * 0.20, 30);
-        
-        if(imgs.tag) doc.addImage(imgs.tag, 'PNG', x + margin, y + 2, logoSize, logoSize);
-        
-        const lineY = y + logoSize + 4;
-        doc.setDrawColor(239, 21, 124); doc.setLineWidth(0.7); doc.line(x, lineY, x + w, lineY);
-        
-        if(imgs.wmk) {
-            doc.setGState(new doc.GState({opacity: 0.1}));
-            const long = Math.max(w, h); const wmkW = long * 0.45; const wmkH = wmkW * wmkRatio;
-            doc.addImage(imgs.wmk, 'PNG', x + w/2 - wmkW/2, y + h/2 - wmkH/2, wmkW, wmkH);
+    function generatePDF(data) {
+        const { jsPDF } = window.jspdf;
+        const hm = parseFloat(data.h) * 10;
+        const wm = parseFloat(data.w) * 10;
+        const plan = solveTwoTagLayout(wm, hm);
+
+        const doc = new jsPDF(plan.orient, 'mm', 'a4');
+
+        if (plan.singlePage) {
+            drawTag(doc, plan.tags[0].x, plan.tags[0].y, wm, hm, data, plan.tags[0].rot);
+            drawTag(doc, plan.tags[1].x, plan.tags[1].y, wm, hm, data, plan.tags[1].rot);
+
+            if (plan.cutLine) {
+                doc.setDrawColor(180);
+                doc.setLineWidth(0.2);
+                doc.setLineDashPattern([2, 2], 0);
+                doc.line(...plan.cutLine);
+                doc.setLineDashPattern([], 0);
+            }
+        } else {
+            drawTag(doc, plan.tags[0].x, plan.tags[0].y, wm, hm, data, false);
+            doc.addPage();
+            drawTag(doc, plan.tags[1].x, plan.tags[1].y, wm, hm, data, false);
         }
-        
-        doc.setGState(new doc.GState({opacity: 1}));
-        
-        // --- Cálculo del Remitente Dinámico Corregido ---
-        const remitenteText = "DE: " + document.getElementById('remitente').value;
-        const remitenteAreaW = usableW - logoSize - 5;
-        let rFS = 30; 
+
+        const safeFileName = sanitizeForPDF(data.nombre).replace(/[\\/:*?"<>|]/g, "_") || "Etiqueta";
+        doc.save(`Fucxia_${safeFileName}.pdf`);
+    }
+
+    function drawTag(doc, boxX, boxY, w, h, data, rotated = false) {
+        const tx = (lx, ly) => rotated ? (boxX + (h - ly)) : (boxX + lx);
+        const ty = (lx, ly) => rotated ? (boxY + lx) : (boxY + ly);
+        const textOpts = rotated ? { angle: -90 } : undefined;
+
+        doc.setLineWidth(0.26);
+        doc.setDrawColor(0);
+        doc.rect(boxX, boxY, rotated ? h : w, rotated ? w : h);
+
+        const margin = 4;
+        const usableW = w - (margin * 2);
+        const logoSize = Math.min(h * 0.18, 25);
+
+        if (imgs.tag) {
+            if (rotated && rotatedCache.tag) {
+                doc.addImage(rotatedCache.tag, 'PNG', boxX + h - (2 + logoSize), boxY + margin, logoSize, logoSize);
+            } else {
+                doc.addImage(imgs.tag, getImgFormat(imgs.tag), boxX + margin, boxY + 2, logoSize, logoSize);
+            }
+        }
+
+        const lineLy = logoSize + 3;
+        doc.setDrawColor(239, 21, 124);
+        doc.setLineWidth(0.7);
+        doc.line(tx(0, lineLy), ty(0, lineLy), tx(w, lineLy), ty(w, lineLy));
+
+        if (imgs.wmk) {
+            doc.setGState(new doc.GState({ opacity: 0.1 }));
+            const long = Math.max(w, h);
+            const wmkW = long * 0.45;
+            const wmkH = wmkW * wmkRatio;
+            if (rotated && rotatedCache.wmk) {
+                doc.addImage(rotatedCache.wmk, 'PNG', boxX + h / 2 - wmkH / 2, boxY + w / 2 - wmkW / 2, wmkH, wmkW);
+            } else {
+                doc.addImage(imgs.wmk, getImgFormat(imgs.wmk), boxX + w / 2 - wmkW / 2, boxY + h / 2 - wmkH / 2, wmkW, wmkH);
+            }
+        }
+
+        doc.setGState(new doc.GState({ opacity: 1 }));
+
+        // --- Header Remitente ---
+        const remVal = sanitizeForPDF(data.remitente || document.getElementById('remitente').value);
+        const remitenteText = "DE: " + remVal;
+        const remitenteAreaW = Math.max(10, usableW - logoSize - 4);
+        let rFS = 22;
         let rLines = [];
-        
+
         doc.setFont("helvetica", "bold");
-        while(rFS > 6) {
+        while (rFS > 6) {
             doc.setFontSize(rFS);
             rLines = doc.splitTextToSize(remitenteText, remitenteAreaW);
-            const totalH = rLines.length * (rFS * 0.4); 
-            if(rLines.length <= 2 && totalH < (logoSize)) break;
+            const totalH = rLines.length * (rFS * 0.38);
+            if (rLines.length <= 2 && totalH < logoSize) break;
             rFS -= 0.5;
         }
-        
+
         doc.setTextColor(239, 21, 124);
         doc.setFontSize(rFS);
-        const textH = rLines.length * (rFS * 0.4);
-        let curRY = (y + 2) + (logoSize / 2) - (textH / 2) + (rFS * 0.3);
-        
-        if(curRY < (y + 4)) curRY = y + 4;
+        const textH = rLines.length * (rFS * 0.38);
+        let curRLy = 2 + (logoSize / 2) - (textH / 2) + (rFS * 0.3);
+        if (curRLy < 3) curRLy = 3;
 
         rLines.forEach((line) => {
-            doc.text(line, x + margin + logoSize + 5, curRY);
-            curRY += (rFS * 0.45);
+            const lx = margin + logoSize + 4;
+            doc.text(sanitizeForPDF(line), tx(lx, curRLy), ty(lx, curRLy), textOpts);
+            curRLy += (rFS * 0.4);
         });
 
-        // --- Cuerpo de la Etiqueta ---
-        const startY = lineY + 2;
-        const lines = [{l: "PARA: ", c: data.nombre}, {l: "DNI: ", c: data.dni}, {l: "CEL: ", c: data.cel}, {l: "DESTINO: ", c: data.destino}];
-        
-        let fontSize = 60;
-        while(fontSize > 6) {
-            doc.setFontSize(fontSize);
-            let checkY = startY + (fontSize * 0.7);
+        // --- Body Fields Loop ---
+        const startLy = lineLy + 3;
+        const fields = [
+            { label: "PARA: ", content: sanitizeForPDF(data.nombre), isBold: true },
+            { label: "DNI: ", content: sanitizeForPDF(data.dni), isBold: false },
+            { label: "CEL: ", content: sanitizeForPDF(data.cel), isBold: false },
+            { label: "DESTINO: ", content: sanitizeForPDF(data.destino), isBold: false }
+        ];
+
+        let mainFS = 60;
+        let layout = [];
+
+        while (mainFS > 6) {
+            doc.setFontSize(mainFS);
+            let checkLy = startLy;
             let fits = true;
-            for(let line of lines) {
-                const sl = doc.splitTextToSize(line.l + line.c, usableW);
-                checkY += (sl.length * fontSize * 0.45);
-                if(checkY > (y + h - 4)) { fits = false; break; }
+            layout = [];
+
+            for (let f of fields) {
+                doc.setFont("helvetica", "bold");
+                const lw = doc.getTextWidth(f.label);
+                const contentW = usableW - lw;
+                if (contentW < 8) {
+                    fits = false;
+                    break;
+                }
+
+                doc.setFont("helvetica", f.isBold ? "bold" : "normal");
+                const lines = doc.splitTextToSize(f.content || " ", contentW);
+
+                checkLy += (lines.length * mainFS * 0.45) + 1;
+                if (checkLy > (h - 2)) {
+                    fits = false;
+                    break;
+                }
+                layout.push({ label: f.label, lines, lw, isBold: f.isBold });
             }
-            if(fits) break;
-            fontSize -= 1;
+
+            if (fits) break;
+            mainFS -= 0.5;
         }
 
-        let curY = startY + (fontSize * 0.7);
-        lines.forEach(obj => {
-            doc.setFontSize(fontSize); doc.setTextColor(239, 21, 124); doc.setFont("helvetica", "bold");
-            const lw = doc.getTextWidth(obj.l);
-            doc.text(obj.l, x + margin, curY);
-            doc.setTextColor(0); doc.setFont("helvetica", (obj.l.includes("PARA"))?"bold":"normal");
-            const split = doc.splitTextToSize(obj.c, usableW - lw);
-            split.forEach((t, i) => { doc.text(t, (i === 0) ? (x + margin + lw) : (x + margin), curY); curY += fontSize * 0.45; });
+        let curLy = startLy + (mainFS * 0.42);
+        layout.forEach(item => {
+            doc.setFontSize(mainFS);
+            doc.setTextColor(239, 21, 124);
+            doc.setFont("helvetica", "bold");
+            doc.text(item.label, tx(margin, curLy), ty(margin, curLy), textOpts);
+
+            doc.setTextColor(0);
+            doc.setFont("helvetica", item.isBold ? "bold" : "normal");
+            item.lines.forEach((line, i) => {
+                const lx = (i === 0) ? (margin + item.lw) : margin;
+                doc.text(sanitizeForPDF(line), tx(lx, curLy), ty(lx, curLy), textOpts);
+                curLy += (mainFS * 0.45);
+            });
+            curLy += 1;
         });
     }
 </script>
